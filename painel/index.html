@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arena HidroSmart – Painel</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>
+          Arena HidroSmart<small>Painel de drenagem e reúso de água</small>
+        </h1>
+        <div class="acoes">
+          <span id="pill" class="pill">Sem conexão</span>
+          <button class="prim" id="btn-usb" type="button">
+            Conectar Protótipo USB
+          </button>
+          <button id="btn-sim" type="button">Simular</button>
+          <button id="btn-parar" type="button">Parar</button>
+          <button id="btn-csv" type="button">Baixar dados</button>
+          <button id="btn-zerar" type="button">Zerar</button>
+        </div>
+      </header>
+
+      <p id="aviso" role="alert" hidden></p>
+
+      <section id="status" class="neutro" aria-live="polite">
+        <div class="txt">
+          <h2 id="st-titulo">Aguardando dados</h2>
+          <p id="st-sub">Conecte o protótipo pela USB ou aperte Simular.</p>
+          <p class="selo">Água: <strong id="st-agua">–</strong></p>
+        </div>
+      </section>
+
+      <section class="grade" aria-label="Leituras atuais">
+        <div class="card">
+          <h2>Água vai para</h2>
+          <div class="valor" id="v-tanque">–</div>
+        </div>
+        <div class="card">
+          <h2>Bomba de irrigação</h2>
+          <div class="valor" id="v-bomba">–</div>
+        </div>
+        <div class="card">
+          <h2>Umidade do solo</h2>
+          <div class="valor" id="v-umid">–</div>
+        </div>
+        <div class="card">
+          <h2>Turbidez (leitura do sensor)</h2>
+          <div class="valor" id="v-turb">–</div>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-resumo">
+        <h2 id="t-resumo" class="titulo-secao">Resumo da sessão</h2>
+        <div class="grade">
+          <div class="card">
+            <h2>Litros reaproveitados (estimado)</h2>
+            <div class="valor" id="m-litros">–</div>
+            <p class="nota" id="m-litros-nota"></p>
+          </div>
+          <div class="card">
+            <h2>Tempo de bomba ligada</h2>
+            <div class="valor" id="m-bomba">–</div>
+          </div>
+          <div class="card">
+            <h2>Descartes de água suja</h2>
+            <div class="valor" id="m-descartes">–</div>
+          </div>
+          <div class="card">
+            <h2>Tempo na faixa segura</h2>
+            <div class="valor" id="m-faixa">–</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="graficos" aria-label="Histórico">
+        <div class="card">
+          <h2>Turbidez ao longo do tempo (alto = água limpa)</h2>
+          <div class="cx"><canvas id="g-turb"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Umidade do solo ao longo do tempo (%)</h2>
+          <div class="cx"><canvas id="g-umid"></canvas></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="t-escala">
+        <h2 id="t-escala">Da bancada para o campo</h2>
+        <div class="escala">
+          <div>
+            <label for="in-litros">Água usada na bancada (litros)</label
+            ><input id="in-litros" type="number" min="0" step="0.1" />
+          </div>
+          <div>
+            <label for="in-area-b">Área da caixa-campo (m²)</label
+            ><input id="in-area-b" type="number" min="0.001" step="0.01" />
+          </div>
+          <div>
+            <label for="in-area-c">Área do campo real (m²)</label
+            ><input id="in-area-c" type="number" min="1" step="10" />
+          </div>
+        </div>
+        <p id="res-escala"></p>
+        <p class="nota">
+          A conversão é por área: litros na bancada ÷ área da caixa-campo =
+          milímetros de chuva; milímetros × área do campo = litros de chuva
+          sobre o campo. É o volume de chuva equivalente, não o que o sistema
+          capta. O padrão (105 m × 68 m = 7.140 m²) é o de um campo
+          profissional; para um campo de base, informe a medida real.
+        </p>
+      </section>
+    </div>
+
+    <!-- Scripts clássicos, na ordem de dependência (funcionam abrindo o arquivo direto, sem servidor). -->
+    <script src="lib/chart.min.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/estado.js"></script>
+    <script src="js/metricas.js"></script>
+    <script src="js/relatorio.js"></script>
+    <script src="js/graficos.js"></script>
+    <script src="js/escala.js"></script>
+    <script src="js/simulacao.js"></script>
+    <script src="js/serial.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
