@@ -1,14 +1,12 @@
+// Teste do sensor de umidade do solo, enviando no formato que o painel entende.
+// Turbidez e bomba ainda são valores fixos: troquem quando ligarem esses componentes.
+
 const int pinoSolo = A1;
 const int numAmostras = 20;
-
-// Ajuste estes valores ADC (0 a 1023) apos medir o solo seco e o solo umido
-int valorSeco = 850;   // Leitura aproximada no ar ou terra bem seca
-int valorUmido = 350;  // Leitura aproximada na terra molhada
 
 void setup() {
   Serial.begin(9600);
   pinMode(pinoSolo, INPUT);
-  Serial.println("Leitura do sensor de umidade do solo iniciada.");
 }
 
 int lerMediaSolo() {
@@ -20,29 +18,26 @@ int lerMediaSolo() {
   return (int)(soma / numAmostras);
 }
 
+// Não mexer: é o formato que o painel entende (uma linha por leitura).
+void enviarParaPainel(int turbidez, int umidade, bool limpa, bool bomba) {
+  Serial.print(F("{\"turbidez\":"));
+  Serial.print(turbidez);
+  Serial.print(F(",\"umidade\":"));
+  Serial.print(umidade);
+  Serial.print(F(",\"limpa\":"));
+  Serial.print(limpa ? F("true") : F("false"));
+  Serial.print(F(",\"bomba\":"));
+  Serial.print(bomba ? F("true") : F("false"));
+  Serial.println(F("}"));
+}
+
 void loop() {
-  int leitura = lerMediaSolo();
-  float tensao = leitura * (5.0 / 1023.0);
+  int umidade = lerMediaSolo();   // leitura bruta 0 a 1023 (alto = seco)
 
-  // Converte a faixa calibrada para 0% - 100% de umidade
-  long umidadeBruta = map(leitura, valorSeco, valorUmido, 0, 100);
-  int umidadePct = constrain((int)umidadeBruta, 0, 100);
+  int turbidez = 800;     // TODO: trocar pela leitura do LDR quando ligar o turbidímetro
+  bool limpa = true;      // TODO: decidir pela turbidez
+  bool bomba = false;     // TODO: refletir o estado real da bomba
 
-  Serial.print("ADC: ");
-  Serial.print(leitura);
-  Serial.print(" | Tensao: ");
-  Serial.print(tensao, 2);
-  Serial.print(" V | Umidade: ");
-  Serial.print(umidadePct);
-  Serial.print("% | Estado: ");
-
-  if (umidadePct < 30) {
-    Serial.println("SOLO SECO");
-  } else if (umidadePct < 70) {
-    Serial.println("UMIDADE MODERADA");
-  } else {
-    Serial.println("SOLO UMIDO");
-  }
-
-  delay(1000);
+  enviarParaPainel(turbidez, umidade, limpa, bomba);
+  delay(500);
 }

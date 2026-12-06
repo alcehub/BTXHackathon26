@@ -22,10 +22,10 @@
     LIMIAR_TURBIDEZ: 575,
 
     // --- Umidade do solo (alto = solo seco) ---
-    UMID_SECO_BRUTO: 700, // leitura com o sensor seco, no ar
-    UMID_MOLHADO_BRUTO: 300, // leitura com o sensor dentro da água
-    UMID_PRECISA_AGUA: 600, // IGUAL a UMID_SECO_ACIMA do firmware: acima disso o solo está seco
-    UMID_OK_ABAIXO: 520, // IGUAL a UMID_OK_ABAIXO do firmware: abaixo disso a bomba desliga
+    UMID_SECO_BRUTO: 850, // leitura com o sensor seco, no ar
+    UMID_MOLHADO_BRUTO: 350, // leitura com o sensor dentro da água
+    UMID_PRECISA_AGUA: 700, // IGUAL a UMID_SECO_ACIMA do firmware: acima disso o solo está seco
+    UMID_OK_ABAIXO: 500, // IGUAL a UMID_OK_ABAIXO do firmware: abaixo disso a bomba desliga
     LIMITE_POCA_PCT: 85, // % de umidade a partir da qual aparece "Risco de poça"
 
     // --- Irrigação ---
